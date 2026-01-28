@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Küpsiste Kratt – otsuseabi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+        }
+        h1 { color: #333; }
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🍪 Küpsiste Kratt</h1>
+
+<div class="box">
+    <p>Vasta küsimustele ja kratt ütleb, mida valida küpsiste aknas.</p>
+
+    <label>
+        Kas usaldad seda veebilehte?
+        <select id="trust">
+            <option value="yes">Jah</option>
+            <option value="no">Ei</option>
+        </select>
+    </label>
+    <br><br>
+
+    <label>
+        Kas tegu on tundliku lehega (pank, tervis, riik)?
+        <select id="sensitive">
+            <option value="yes">Jah</option>
+            <option value="no">Ei</option>
+        </select>
+    </label>
+    <br><br>
+
+    <label>
+        Milliseid küpsiseid leht küsib?
+        <select id="cookies">
+            <option value="necessary">Ainult vajalikud</option>
+            <option value="analytics">Analüütika</option>
+            <option value="ads">Reklaam ja jälgimine</option>
+        </select>
+    </label>
+
+    <button onclick="decide()">Tee otsus</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function decide() {
+    const trust = document.getElementById("trust").value;
+    const sensitive = document.getElementById("sensitive").value;
+    const cookies = document.getElementById("cookies").value;
+
+    let message = "";
+
+    if (cookies === "necessary") {
+        message = "✅ Luba ainult vajalikud küpsised.";
+    } else if (sensitive === "yes") {
+        message = "⚠️ Tundlik leht – keela mittevajalikud ja vaata seaded üle.";
+    } else if (trust === "no") {
+        message = "❌ Ära luba reklaami- ega jälgimisküpsiseid.";
+    } else {
+        message = "⚠️ Soovitus: luba ainult vajalikud küpsised.";
+    }
+
+    document.getElementById("result").innerText = message;
+}
+</script>
+
+</body>
+</html>
